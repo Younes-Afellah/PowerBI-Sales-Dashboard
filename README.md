@@ -2,9 +2,9 @@
 
 **Qu’est-ce qui explique la hausse de 27,82 % des ventes en FY2025 ?** AtlasTech, distributeur fictif de matériel informatique, a reçu **19,17 % de commandes supplémentaires**. Dans le même temps, le montant moyen par commande a augmenté de **7,26 %**. Ces deux effets se combinent pour porter le chiffre d’affaires annuel à **58,14 millions de MAD**.
 
-[Rapport Power BI](TP2_AtlasTech.pbix) · [Aperçu PDF](AtlasTech.pdf) · [Données Excel](Data/TP_PowerBI_Ventes.xlsx) · [22 mesures DAX](DAX/Mesures.dax) · [Tests des indicateurs](DAX/Controles.dax)
+[Rapport Power BI](PowerBI-Sales-Dashboard/TP2_AtlasTech.pbix) · [Aperçu PDF](PowerBI-Sales-Dashboard/AtlasTech.pdf) · [Données Excel](PowerBI-Sales-Dashboard/Data/TP_PowerBI_Ventes.xlsx) · [22 mesures DAX](PowerBI-Sales-Dashboard/DAX/Mesures.dax) · [Tests des indicateurs](PowerBI-Sales-Dashboard/DAX/Controles.dax)
 
-[![Ventes mensuelles, croissance annuelle, cumul et contributions par catégorie en FY2025](Screenshots/Tendances.png)](Screenshots/Tendances.png)
+[![Ventes mensuelles, croissance annuelle, cumul et contributions par catégorie en FY2025](PowerBI-Sales-Dashboard/Screenshots/Tendances.png)](PowerBI-Sales-Dashboard/Screenshots/Tendances.png)
 
 ## Résultats par exercice
 
@@ -27,20 +27,20 @@ Cliquer sur une capture pour l’ouvrir en pleine taille. La page **06 · Tendan
 
 | 01 · Contrôle | 02 · Prix et volumes |
 | :--- | :--- |
-| [![Contrôle des ventes et des cumuls par exercice](Screenshots/Controle.png)](Screenshots/Controle.png) | [![Prix moyens et médians, lignes et commandes par catégorie](Screenshots/Prix_Volumes.png)](Screenshots/Prix_Volumes.png) |
+| [![Contrôle des ventes et des cumuls par exercice](PowerBI-Sales-Dashboard/Screenshots/Controle.png)](PowerBI-Sales-Dashboard/Screenshots/Controle.png) | [![Prix moyens et médians, lignes et commandes par catégorie](PowerBI-Sales-Dashboard/Screenshots/Prix_Volumes.png)](PowerBI-Sales-Dashboard/Screenshots/Prix_Volumes.png) |
 | Suivre le cumul mensuel et vérifier sa remise à zéro en juillet. | Comparer les prix moyens et médians, puis distinguer les commandes des lignes. |
 | **03 · Produits** | **04 · Objectifs** |
-| [![Ventes et dispersion des prix des produits](Screenshots/Produits.png)](Screenshots/Produits.png) | [![Écarts aux objectifs, jauges et entonnoir commercial](Screenshots/Objectifs.png)](Screenshots/Objectifs.png) |
+| [![Ventes et dispersion des prix des produits](PowerBI-Sales-Dashboard/Screenshots/Produits.png)](PowerBI-Sales-Dashboard/Screenshots/Produits.png) | [![Écarts aux objectifs, jauges et entonnoir commercial](PowerBI-Sales-Dashboard/Screenshots/Objectifs.png)](PowerBI-Sales-Dashboard/Screenshots/Objectifs.png) |
 | Repérer les références qui combinent prix élevé et commandes fréquentes. | Choisir un commercial pour consulter ses jauges tout en conservant le classement de l’équipe. |
 | **05 · Régions** | **07 · Analyse** |
-| [![Ventes par groupe, pays et région marocaine](Screenshots/Regions.png)](Screenshots/Regions.png) | [![Arbre de décomposition et facteurs associés aux montants élevés](Screenshots/Analyse.png)](Screenshots/Analyse.png) |
+| [![Ventes par groupe, pays et région marocaine](PowerBI-Sales-Dashboard/Screenshots/Regions.png)](PowerBI-Sales-Dashboard/Screenshots/Regions.png) | [![Arbre de décomposition et facteurs associés aux montants élevés](PowerBI-Sales-Dashboard/Screenshots/Analyse.png)](PowerBI-Sales-Dashboard/Screenshots/Analyse.png) |
 | Comparer les parts nationales et mondiales sans connexion à Azure Maps. | Décomposer les ventes et explorer les facteurs associés au montant d’une ligne. |
 
 ## Ouvrir et actualiser le rapport
 
 1. Télécharger le dépôt avec **Code → Download ZIP**, puis extraire l’archive.
-2. Ouvrir [TP2_AtlasTech.pbix](TP2_AtlasTech.pbix) dans Power BI Desktop. Les données sont déjà chargées. Pour une consultation sans Power BI, utiliser [la version PDF](AtlasTech.pdf).
-3. Pour actualiser les données, ouvrir **Accueil → Transformer les données → Modifier les paramètres**. Dans `FichierVentes`, remplacer la valeur par défaut `C:\Data\TP_PowerBI_Ventes.xlsx` par le chemin complet du [classeur fourni](Data/TP_PowerBI_Ventes.xlsx) sur le poste. Le nom du fichier doit être inclus.
+2. Ouvrir [TP2_AtlasTech.pbix](PowerBI-Sales-Dashboard/TP2_AtlasTech.pbix) dans Power BI Desktop. Les données sont déjà chargées. Pour une consultation sans Power BI, utiliser [la version PDF](PowerBI-Sales-Dashboard/AtlasTech.pdf).
+3. Pour actualiser les données, ouvrir **Accueil → Transformer les données → Modifier les paramètres**. Dans `FichierVentes`, remplacer la valeur par défaut `C:\Data\TP_PowerBI_Ventes.xlsx` par le chemin complet du [classeur fourni](PowerBI-Sales-Dashboard/Data/TP_PowerBI_Ventes.xlsx) sur le poste. Le nom du fichier doit être inclus.
 4. Valider, appliquer les modifications et cliquer sur **Actualiser**. Les sept requêtes Power Query utilisent le même paramètre.
 
 ### Trois vérifications à reproduire
@@ -69,8 +69,8 @@ Power Query prépare sept feuilles Excel. Une table de dates DAX de 1 096 jours 
 
 Dans la **vue Requête DAX** du rapport, coller puis exécuter chaque fichier séparément.
 
-- [Mesures.dax](DAX/Mesures.dax) reprend les 22 mesures et renvoie une synthèse par exercice. Les définitions restent locales à la requête.
-- [Controles.dax](DAX/Controles.dax) compare huit résultats aux valeurs de référence du classeur fourni. Un changement de données peut modifier ces résultats.
+- [Mesures.dax](PowerBI-Sales-Dashboard/DAX/Mesures.dax) reprend les 22 mesures et renvoie une synthèse par exercice. Les définitions restent locales à la requête.
+- [Controles.dax](PowerBI-Sales-Dashboard/DAX/Controles.dax) compare huit résultats aux valeurs de référence du classeur fourni. Un changement de données peut modifier ces résultats.
 
 Le modèle calcule le cumul depuis juillet avec `TOTALYTD` et compare les ventes à celles de la période précédente avec un décalage de douze mois. La croissance reste vide pour FY2023, faute d’historique antérieur.
 
