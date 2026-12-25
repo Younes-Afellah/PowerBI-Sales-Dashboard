@@ -1,0 +1,20 @@
+// Résultats attendus pour le classeur fourni, sans filtre de rapport.
+// Ouvrir le PBIX et exécuter cette requête dans la vue Requête DAX.
+EVALUATE
+    VAR Exercice2025 = TREATAS({"FY2025"}, 'Date'[Year])
+    VAR Commercial = TREATAS({"Yassine Alaoui"}, Salesperson[Salesperson])
+    VAR CommandesGagnees = TREATAS({"Commande"}, Pipeline[Stage])
+    VAR Tests =
+        UNION(
+            ROW("Contrôle", "Jours du calendrier", "Valeur", COUNTROWS('Date'), "Attendu", 1096),
+            ROW("Contrôle", "Ventes en MAD", "Valeur", ROUND(SUM(Sales[Sales]), 2), "Attendu", 136725014.35),
+            ROW("Contrôle", "Commandes distinctes", "Valeur", [Orders], "Attendu", 4031),
+            ROW("Contrôle", "Lignes", "Valeur", [Order Lines], "Attendu", 9968),
+            ROW("Contrôle", "Croissance FY2025 (%)", "Valeur", ROUND(100 * CALCULATE([Sales YoY Growth], Exercice2025), 2), "Attendu", 27.82),
+            ROW("Contrôle", "Atteinte de Yassine Alaoui en FY2025 (%)", "Valeur", ROUND(100 * CALCULATE([Target Achievement], Exercice2025, Commercial), 2), "Attendu", 109.72),
+            ROW("Contrôle", "Opportunités", "Valeur", [Opportunities], "Attendu", 1845),
+            ROW("Contrôle", "Conversion en commande (%)", "Valeur", ROUND(100 * CALCULATE([Conversion %], CommandesGagnees), 2), "Attendu", 14.53)
+        )
+    RETURN
+        ADDCOLUMNS(Tests, "Statut", IF(ABS([Valeur] - [Attendu]) < 0.00001, "OK", "À vérifier"))
+ORDER BY [Contrôle] ASC

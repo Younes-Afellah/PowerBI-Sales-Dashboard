@@ -1,0 +1,130 @@
+// AtlasTech Distribution — 22 mesures du modèle Power BI
+// Exécuter le fichier entier dans la vue Requête DAX du rapport.
+// Les définitions restent locales à la requête. Les montants sont en MAD.
+DEFINE
+
+    // Prix et volumes
+    MEASURE 'Sales'[Avg Price] =
+        AVERAGE(Sales[Unit Price])
+
+    MEASURE 'Sales'[Median Price] =
+        MEDIAN(Sales[Unit Price])
+
+    MEASURE 'Sales'[Min Price] =
+        MIN(Sales[Unit Price])
+
+    MEASURE 'Sales'[Max Price] =
+        MAX(Sales[Unit Price])
+
+    MEASURE 'Sales'[Orders] =
+        DISTINCTCOUNT(Sales[SalesOrderNumber])
+
+    MEASURE 'Sales'[Order Lines] =
+        COUNTROWS(Sales)
+
+    MEASURE 'Sales'[Lines per Order] =
+        DIVIDE([Order Lines], [Orders])
+
+
+    // Objectifs individuels
+    MEASURE 'Targets'[Target] =
+        IF(
+            HASONEVALUE(Salesperson[Salesperson]),
+            SUM(Targets[TargetAmount])
+        )
+
+    MEASURE 'Targets'[Variance] =
+        IF(
+            HASONEVALUE(Salesperson[Salesperson]),
+            SUM(Sales[Sales]) - [Target]
+        )
+
+    MEASURE 'Targets'[Variance Margin] =
+        DIVIDE([Variance], [Target])
+
+    MEASURE 'Sales'[Target Achievement] =
+        DIVIDE(SUM(Sales[Sales]), [Target])
+
+
+    // Parts géographiques et produits
+    MEASURE 'Region'[Sales All Region] =
+        CALCULATE(SUM(Sales[Sales]), REMOVEFILTERS(Region))
+
+    MEASURE 'Region'[Sales % All Region] =
+        DIVIDE(
+            SUM(Sales[Sales]),
+            CALCULATE(
+                SUM(Sales[Sales]),
+                REMOVEFILTERS(Region)
+            )
+        )
+
+    MEASURE 'Region'[Sales % Country] =
+        IF(ISINSCOPE(Region[Region]),
+            DIVIDE(SUM(Sales[Sales]),
+                CALCULATE(SUM(Sales[Sales]),
+                    REMOVEFILTERS(Region[Region]))))
+
+    MEASURE 'Region'[Sales % Group] =
+        IF(
+            ISINSCOPE(Region[Region])
+                || ISINSCOPE(Region[Country]),
+            DIVIDE(
+                SUM(Sales[Sales]),
+                CALCULATE(
+                    SUM(Sales[Sales]),
+                    REMOVEFILTERS(
+                        Region[Region],
+                        Region[Country]
+                    )
+                )
+            )
+        )
+
+    MEASURE 'Sales'[Sales % Category] =
+        IF(ISINSCOPE('Product'[Subcategory]) || ISINSCOPE('Product'[Product]),
+            DIVIDE(SUM(Sales[Sales]),
+                CALCULATE(SUM(Sales[Sales]),
+                    REMOVEFILTERS('Product'[Subcategory], 'Product'[Product]))))
+
+
+    // Exercice clos le 30 juin
+    MEASURE 'Sales'[Sales YTD] =
+        TOTALYTD(SUM(Sales[Sales]), 'Date'[Date], "6-30")
+
+    MEASURE 'Sales'[Sales YTD PY] =
+        CALCULATE([Sales YTD], PARALLELPERIOD('Date'[Date], -12, MONTH))
+
+    MEASURE 'Sales'[Sales YoY Growth] =
+        VAR SalesPriorYear =
+            CALCULATE(SUM(Sales[Sales]), PARALLELPERIOD('Date'[Date], -12, MONTH))
+        RETURN
+            DIVIDE(SUM(Sales[Sales]) - SalesPriorYear, SalesPriorYear)
+
+    MEASURE 'Sales'[Sales YoY Delta] =
+        VAR SalesPriorYear =
+            CALCULATE(SUM(Sales[Sales]), PARALLELPERIOD('Date'[Date], -12, MONTH))
+        RETURN
+            SUM(Sales[Sales]) - SalesPriorYear
+
+
+    // Opportunités commerciales
+    MEASURE 'Pipeline'[Opportunities] =
+        DISTINCTCOUNT(Pipeline[OpportunityID])
+
+    MEASURE 'Pipeline'[Conversion %] =
+        DIVIDE([Opportunities],
+                CALCULATE([Opportunities],
+                    REMOVEFILTERS(Pipeline[Stage], Pipeline[StageOrder])))
+
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Date'[Year],
+        "Ventes MAD", SUM(Sales[Sales]),
+        "Commandes", [Orders],
+        "Lignes", [Order Lines],
+        "Panier moyen MAD", DIVIDE(SUM(Sales[Sales]), [Orders]),
+        "Croissance annuelle", [Sales YoY Growth],
+        "Cumul à fin juin", [Sales YTD]
+    )
+ORDER BY 'Date'[Year] ASC
